@@ -41,7 +41,35 @@ public class MoveService {
         Move move = new Move(request.name(), request.poleMode(), request.level()); // new move with the required fields (record getters have no "get")
         applyOptionalFields(move, request); // optional: set description, categories & aliases
         Move saved = moveRepository.save(move); // save in database (INSERT); saved move now has an id
+
         return toDto(saved); // return it as a DTO, including the new id
+    }
+
+    // updates an existing move with new values from the request
+    @Transactional
+    public MoveDto update(Long id, MoveRequest request) {
+        Move move = moveRepository.findById(id)
+                .orElseThrow(() -> new MoveNotFoundException(id)); // get existing move or error
+
+        // overwrite required fields
+        move.setName(request.name());
+        move.setPoleMode(request.poleMode());
+        move.setLevel(request.level());
+
+        // optional: overwrite description, categories & aliases
+        applyOptionalFields(move, request);
+
+        return toDto(move);
+    }
+
+    // deletes a move
+    @Transactional
+    public void delete(Long id) {
+        if (!moveRepository.existsById(id)) {
+            throw new MoveNotFoundException(id);
+        }
+
+        moveRepository.deleteById(id);
     }
 
     // sets description, categories & aliases from the request (all optional); used by CREATE and UPDATE
