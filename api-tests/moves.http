@@ -1,0 +1,10 @@
+# tests for the moves API (REST Client extension)
+
+### get all moves
+GET http://localhost:8080/api/moves
+
+### get one move
+GET http://localhost:8080/api/moves/1
+
+### get a move that doesn't exist (expect 404)
+GET http://localhost:8080/api/moves/99
