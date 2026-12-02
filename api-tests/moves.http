@@ -8,3 +8,27 @@ GET http://localhost:8080/api/moves/1
 
 ### get a move that doesn't exist (expect 404)
 GET http://localhost:8080/api/moves/99
+
+### create a new move
+POST http://localhost:8080/api/moves
+Content-Type: application/json
+
+{
+    "name": "Secretary Sit",
+    "poleMode": "BOTH",
+    "level": "BEGINNER",
+    "description": "Side sit: the inside kneepit hooks the pole at hip height while the outside leg crosses over it, like sitting cross-legged on a chair.",
+    "categories": ["SIT"],
+    "aliases": ["Pretty Sit"]
+}
+
+### create an invalid move (expect 400 Bad Request)
+POST http://localhost:8080/api/moves
+Content-Type: application/json
+
+{
+    "name": "",
+    "poleMode": "STATIC",
+    "categories": [],
+    "aliases": []
+}
